@@ -65,16 +65,15 @@ def check_stressed(text: str, index: int) -> int:
     if char not in VOWELS:
         return 0
         
-    # 2. ё is syressed by default
+    # 2. ё is stressed by default
     if char == 'ё':
         return 1
         
     # 3. Looking forward
     # Если за текущей гласной идет знак '+', значит она ударная
-    next_index = index + 1
-    if next_index < len(text):
-        if text[next_index] == '+' and text[next_index+1] in VOWELS:
-            return 1
+    prev_index = index - 1
+    if prev_index >= 0 and text[prev_index] == '+':
+        return 1
 
     # Во всех остальных случаях гласная считается безударной (редуцированной)
     return 0
