@@ -1,0 +1,31 @@
+Признак: 'vowel' | Режим: 'all' | Всего сэмплов: 29878
+Баланс классов: 1 -> 12780 шт. (42.8%), 0 -> 17098 шт.
+
+--- Результаты для 'vowel' ---
+Test Accuracy: 80.47%
+Test F1-Score: 0.7523
+Веса перцептрона сохранены в: probing_weights/probe_vowel_all.pt
+
+Признак: 'voiced' | Режим: 'consonants' | Всего сэмплов: 17098
+Баланс классов: 1 -> 10300 шт. (60.2%), 0 -> 6798 шт.
+
+--- Результаты для 'voiced' ---
+Test Accuracy: 86.52%
+Test F1-Score: 0.8870
+Веса перцептрона сохранены в: probing_weights/probe_voiced_consonants.pt
+
+Признак: 'soft' | Режим: 'consonants' | Всего сэмплов: 17098
+Баланс классов: 1 -> 5022 шт. (29.4%), 0 -> 12076 шт.
+
+--- Результаты для 'soft' ---
+Test Accuracy: 91.23%
+Test F1-Score: 0.8399
+Веса перцептрона сохранены в: probing_weights/probe_soft_consonants.pt
+
+Признак: 'stressed' | Режим: 'vowels' | Всего сэмплов: 12780
+Баланс классов: 1 -> 3927 шт. (30.7%), 0 -> 8853 шт.
+
+--- Результаты для 'stressed' ---
+Test Accuracy: 85.64%
+Test F1-Score: 0.7148
+Веса перцептрона сохранены в: probing_weights/probe_stressed_vowels.pt

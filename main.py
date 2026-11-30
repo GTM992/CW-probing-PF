@@ -1,5 +1,6 @@
 import torch
 from transformers import VitsModel, AutoTokenizer
+from ruaccent import RUAccent
 from datasets import load_dataset
 import numpy as np
 import re
@@ -13,6 +14,9 @@ import phonetical_functions
 VALID_CHARS = set("абвгдеёжзийклмнопрстуфхцчшщыэюя")
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+accentizer = RUAccent()
+accentizer.load(omograph_model_size="turbo", use_dictionary=True, device=str(device))
 
 # 1. Loading the model
 model_name = "utrobinmv/tts_ru_free_hf_vits_low_multispeaker"
@@ -68,6 +72,12 @@ for text in russian_corpus:
     if len(text.strip()) < 5:
         continue
 
+    try:
+        text = accentizer.process_all(text)
+    except ValueError:
+        # Пропускаем редкое слово/предложение, на котором споткнулся ONNX
+        continue
+
     # Converting letters to their vocabulary numeric equivalents
     inputs = tokenizer(text, return_tensors="pt").to(device)
     input_ids = inputs["input_ids"].squeeze(0)
@@ -75,8 +85,8 @@ for text in russian_corpus:
     # Converting IDs back to chars. input_ids and raw_tokens have equal lengths
     raw_tokens = tokenizer.convert_ids_to_tokens(input_ids.tolist())
 
-    print(f"\nОбработка текста: '{text}'")
-    print(f"Токены из модели: {raw_tokens}")
+    # print(f"\nОбработка текста: '{text}'")
+    # print(f"Токены из модели: {raw_tokens}")
 
     with torch.no_grad():
         # To retrieve the Text Encoder tensor, a forward pass through the whole model is required
@@ -140,6 +150,8 @@ for text in russian_corpus:
                 features["voiced"] = 1
             if phonetical_functions.check_palatized(text, original_text_pos):
                 features["soft"] = 1
+            if phonetical_functions.check_stressed(text, original_text_pos):
+                features["stressed"] = 1
             #
 
             probing_dataset.append(
